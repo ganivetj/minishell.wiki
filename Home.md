@@ -1,7 +1,3 @@
-Here's a version aligned with the details of `libft`, `ft_printf`, and `get_next_line`, ready for your GitHub wiki page.
-
----
-
 # Minishell Project Documentation
 
 ## Overview

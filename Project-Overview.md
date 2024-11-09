@@ -1,7 +1,3 @@
-Here's the formatted content for a GitHub wiki page.
-
----
-
 # Minishell Project Documentation
 
 ## Overview

@@ -11,7 +11,7 @@ Minishell leverages custom libraries—`libft`, `ft_printf`, and `get_next_line`
 ## Core Components
 
 ### 1. `libft`
-The `libft` library serves as a foundational utility library that mimics and extends standard C library functions, often implementing versions of `malloc`, `free`, `strdup`, `atoi`, and more.
+The `libft` library serves as a foundational utility library that mimics and extends standard C library functions, implementing versions of `malloc`, `free`, `strdup`, `atoi`, and more.
 
 **Roles of `libft` in minishell:**
 

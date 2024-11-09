@@ -1,91 +1,87 @@
+Here's a version aligned with the details of `libft`, `ft_printf`, and `get_next_line`, ready for your GitHub wiki page.
+
+---
+
 # Minishell Project Documentation
 
 ## Overview
 
-Minishell is a Unix-like shell that emulates the behavior of a typical command-line interpreter, accepting and executing commands while offering core shell functionalities. Designed to adhere to the principles of Unix and POSIX standards, it handles parsing, redirections, pipes, and various built-in commands, providing an educational experience in building a CLI from scratch.
+Minishell is a Unix-like shell that emulates the behavior of a command-line interpreter, accepting and executing commands while offering core shell functionalities. Designed to adhere to Unix and POSIX standards, it handles parsing, redirections, pipes, and various built-in commands, providing an educational experience in building a CLI from scratch.
 
-Minishell leverages custom libraries—`libft`, `ft_printf`, and `get_next_line`—to manage memory, handle input/output, and ensure efficient command execution within the shell.
+Minishell uses several custom libraries—`libft`, `ft_printf`, and `get_next_line`—to manage memory, handle input/output, and provide efficient command execution. Each of these libraries is tailored to specific needs within the shell, ensuring robust and reusable solutions throughout the codebase.
 
 ---
 
 ## Core Components
 
 ### 1. `libft`
-The `libft` library serves as a foundational utility library that mimics and extends standard C library functions, implementing versions of `malloc`, `free`, `strdup`, `atoi`, and more.
+The `libft` library serves as a foundational utility library, offering alternatives to standard C library functions like `malloc`, `free`, `strdup`, `atoi`, and others. By providing a custom library (`libft.a`), Minishell gains reliable, optimized implementations for common tasks, adding consistency and control over memory management.
 
-**Roles of `libft` in minishell:**
+**Roles of `libft` in Minishell:**
 
-- **Memory Management**: Efficient allocation and deallocation, crucial in shell environments where dynamic strings are frequent.
-- **String Manipulation**: Functions like `ft_split` are essential for command parsing and argument handling.
-- **Error Handling**: Custom error handlers allow graceful exits upon critical errors.
+- **Memory Management**: Efficient memory allocation is essential in shell environments where dynamic strings are frequently created, modified, and freed.
+- **String Manipulation**: Commands like `ft_split` assist in parsing and handling arguments, crucial for command processing.
+- **Error Handling**: Custom error handlers in `libft` allow Minishell to gracefully exit on critical errors without abrupt interruptions.
 
-In minishell, `libft` enables core functionalities and enhances code readability by providing well-tested functions that replace standard library calls.
+In Minishell, `libft` enhances readability and reliability by offering a set of tested functions that replace standard library calls, supporting everything from parsing to custom error messages.
 
 ### 2. `ft_printf`
-Minishell requires formatted output for prompts, errors, and command output. `ft_printf` provides flexibility and control over output formatting without relying on the standard library’s `printf`.
+The `ft_printf` library provides formatted output, essential for displaying shell prompts, errors, and command output in a consistent, controlled manner. This custom implementation of `printf` handles various format specifiers (`c`, `s`, `p`, `d`, `i`, `u`, `x`, `X`, `%`) and allows for flexible, well-formatted output without the dependencies of standard `printf`.
 
-**Key roles of `ft_printf` in minishell:**
+**Key roles of `ft_printf` in Minishell:**
 
-- **Prompt and Command Output**: Consistent formatting for shell prompts and error messages.
-- **Variable Replacement and Scripting**: Supports dynamic content like environment variables, providing formatted output.
+- **Prompt and Command Output**: Ensures consistent formatting for shell prompts and error messages.
+- **Dynamic Content Formatting**: Supports variable replacement, allowing formatted output that includes dynamic values like environment variables.
 
-Using `ft_printf` allows minishell to perform shell-specific formatted output efficiently.
+`ft_printf` adds flexibility and control over output, making it an efficient alternative for Minishell’s specific formatting needs.
 
 ### 3. `get_next_line`
-`get_next_line` (GNL) handles line-by-line input from the user, crucial for shell interactivity. It efficiently manages memory allocation and buffers.
+The `get_next_line` (GNL) function handles line-by-line input from file descriptors (including standard input), essential for user interactivity in the shell. With support for buffered reading and memory efficiency, it reads each line until an end-of-line or EOF, managing memory effectively to avoid leaks.
 
-**Roles of `get_next_line` in minishell:**
+**Roles of `get_next_line` in Minishell:**
 
-- **Command Parsing**: Captures each line of input for parsing and tokenization.
-- **Redirection Support**: Handles input from multiple sources, including files and pipes.
-- **Buffered Reading**: Optimizes performance for longer commands or scripts.
+- **Command Parsing**: Captures each line of user input, which is then parsed and tokenized.
+- **Redirection Support**: Manages input from multiple sources (files and pipes) by processing each line individually.
+- **Buffered Reading**: Optimizes performance for lengthy commands, scripts, or piped input.
 
-`get_next_line` abstracts the complexities of buffer management, allowing for efficient input handling in minishell.
+This library simplifies input handling, abstracting away the details of buffer management and enabling line-by-line processing, which is ideal for Minishell’s command-line functionality.
 
 ---
 
 ## Key Shell Functionalities
 
 ### Parsing and Execution Flow
+Minishell’s parsing system involves tokenizing input, recognizing built-in and external commands, and handling arguments and operators. This includes:
 
-Parsing user input is central to minishell, involving tokenizing input and recognizing built-in or external commands. This includes:
-
-1. **Lexical Analysis**: Breaking down commands using `libft` (e.g., `ft_split`), handling quotes, special characters, and whitespace.
-2. **Syntax Parsing**: Identifying commands, arguments, and operators (e.g., pipes `|` and redirections `>`, `<`).
-3. **Execution Handling**: Determining if the command is built-in or external and executing it with `execve`.
+1. **Lexical Analysis**: Breaking down commands using `libft` functions (e.g., `ft_split`), managing quotes, special characters, and whitespace.
+2. **Syntax Parsing**: Identifying commands, arguments, and operators like pipes (`|`) and redirections (`>`, `<`).
+3. **Execution Handling**: Executing built-in commands or external programs using `execve`.
 
 ### Redirections and Pipes
+Minishell implements pipes and redirections to link commands and manage I/O efficiently.
 
-Minishell supports redirection (`>`, `<`) and piping (`|`) to enable complex command chaining and I/O management.
-
-- **Redirection Management**: Sets up file descriptors for I/O redirections, using `dup2` to remap them as needed.
-- **Pipes**: Links commands with `pipe`, sending output from one command as input to the next, using inter-process communication through file descriptors.
+- **Redirection Management**: Sets up file descriptors to redirect input/output as needed, using `dup2` to remap them for specific commands.
+- **Pipes**: Links multiple commands, passing output from one command as input to the next using file descriptors.
 
 ### Signal Handling
+Minishell responds to Unix signals (`SIGINT`, `SIGQUIT`) to manage command interruption and keep the interface responsive.
 
-Minishell handles system signals (e.g., `SIGINT` for interruption) to maintain a responsive interface:
-
-- **Interrupt Commands**: Stops executing commands without crashing the shell.
-- **Prompt Management**: Clears or redisplays the prompt on certain signals.
+- **Command Interruption**: Stops currently executing commands without crashing the shell.
+- **Prompt Control**: Clears and redisplays the prompt on specific signals.
 
 ---
 
 ## Integration of Libraries in Minishell
 
 ### Consistency and Efficiency
-
-The integration of `libft`, `ft_printf`, and `get_next_line` offers technical robustness and code consistency. Each library addresses limitations in standard C functions, ensuring enhanced stability and memory management within minishell. Their reuse across different shell sections promotes a uniform approach to system programming tasks.
+`libft`, `ft_printf`, and `get_next_line` provide a cohesive, modular set of tools that enhance code consistency and maintainability. By integrating these custom libraries, Minishell maintains a high level of control over memory management and performance, critical for system-level applications.
 
 ### Educational Value
-
-By using custom implementations for common library functions, students gain a deeper understanding of shell internals and system-level application development. Minishell emphasizes modular code design, memory management, and string handling, all crucial skills for larger-scale C projects.
+Developing and using `libft`, `ft_printf`, and `get_next_line` provides insight into core programming concepts like memory management, formatted output, and file I/O. Minishell emphasizes modular design and efficient coding, reinforcing essential C programming skills that scale to larger projects.
 
 ---
 
 ## Conclusion
 
-Minishell is an introduction to shell development, offering hands-on experience with Unix-like systems, process management, and inter-process communication. Through `libft`, `ft_printf`, and `get_next_line`, the project enhances functionality and reinforces foundational C programming skills. By building minishell, students and developers can gain valuable insights into system programming while creating a functional and extensible shell application.
+Minishell offers an immersive experience in shell development, covering Unix-like systems, process management, and inter-process communication. The use of custom libraries (`libft`, `ft_printf`, `get_next_line`) reinforces foundational programming skills and makes Minishell an educational and functional CLI project.
 
----
-
-This content provides a detailed technical overview for your GitHub wiki page, formatted for easy navigation and comprehension!
